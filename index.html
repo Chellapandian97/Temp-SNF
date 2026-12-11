@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aavin QA SNF Calculator Pro</title>
+<style>
+body{
+margin:0;
+font-family:Segoe UI,Arial,sans-serif;
+background:linear-gradient(135deg,#0f766e,#2563eb);
+display:flex;justify-content:center;align-items:center;
+min-height:100vh;padding:15px;
+}
+.card{
+width:100%;max-width:430px;
+background:white;border-radius:22px;
+padding:22px;box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+h2{margin:0;color:#0f766e;text-align:center}
+.sub{text-align:center;color:#666;font-size:13px;margin-bottom:18px}
+label{font-weight:600;color:#333;margin-top:12px;display:block}
+input{
+width:100%;padding:12px;margin-top:6px;
+border-radius:12px;border:2px solid #d8e2ef;
+font-size:17px;box-sizing:border-box;
+transition:.2s;
+}
+input:focus{outline:none;border-color:#2563eb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.box{
+background:#f5f9ff;border-radius:15px;padding:12px;text-align:center;
+}
+.title{font-size:12px;color:#666}
+.value{font-size:25px;font-weight:bold;color:#0f172a;margin-top:4px}
+.snf{background:linear-gradient(135deg,#10b981,#22c55e);color:#fff}
+.snf .title,.snf .value{color:white}
+.footer{text-align:center;font-size:12px;color:#666;margin-top:14px}
+button{
+width:100%;margin-top:16px;padding:12px;border:none;
+border-radius:12px;background:#ef4444;color:white;
+font-size:16px;font-weight:bold;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>🥛 Aavin QA SNF Calculator</h2>
+<div class="sub">Reference Temperature: <b>29°C</b></div>
+
+<label>Fat (%)</label>
+<input id="fat" type="number" step="0.01" placeholder="3.80">
+
+<label>Observed LR</label>
+<input id="lr" type="number" step="0.1" placeholder="28">
+
+<label>Milk Temperature (°C)</label>
+<input id="temp" type="number" step="0.1" value="29">
+
+<div class="grid">
+<div class="box"><div class="title">Corrected LR</div><div id="clr1" class="value">--</div></div>
+<div class="box"><div class="title">CLR</div><div id="clr2" class="value">--</div></div>
+<div class="box snf" style="grid-column:1/3">
+<div class="title">SNF (%)</div>
+<div id="snf" class="value">--</div>
+</div>
+</div>
+
+<button onclick="resetAll()">Reset</button>
+<div class="footer">Auto-calculates while typing</div>
+</div>
+
+<script>
+const ids=["fat","lr","temp"];
+ids.forEach(i=>document.getElementById(i).addEventListener("input",calc));
+
+function calc(){
+let fat=parseFloat(fatEl.value),lr=parseFloat(lrEl.value),t=parseFloat(tempEl.value);
+if(isNaN(fat)||isNaN(lr)||isNaN(t)){
+clr1.textContent="--";clr2.textContent="--";snf.textContent="--";return;}
+let corrected=lr+((t-29)*0.2);
+let s=(corrected/4)+(0.2*fat)+0.36;
+clr1.textContent=corrected.toFixed(2);
+clr2.textContent=corrected.toFixed(2);
+snf.textContent=s.toFixed(2);
+}
+function resetAll(){
+fatEl.value="";lrEl.value="";tempEl.value="29";calc();
+}
+const fatEl=document.getElementById("fat");
+const lrEl=document.getElementById("lr");
+const tempEl=document.getElementById("temp");
+const clr1=document.getElementById("clr1");
+const clr2=document.getElementById("clr2");
+const snf=document.getElementById("snf");
+calc();
+</script>
+</body>
+</html>
